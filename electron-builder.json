@@ -1,0 +1,16 @@
+{
+  "appId": "com.vueelectron.app",
+  "productName": "Vue Electron Template",
+  "files": ["dist-electron", "dist-vue"],
+  "win": {
+    "target": ["portable"],
+    "publisherName": "Your Name"
+  },
+  "mac": {
+    "target": "dmg"
+  },
+  "linux": {
+    "target": "AppImage",
+    "category": "Utility"
+  }
+}

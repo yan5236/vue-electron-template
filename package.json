@@ -1,0 +1,58 @@
+{
+  "name": "vue-electron-template",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "基于 Vue 3 + Electron 的现代化桌面应用开发模板",
+  "author": {
+    "name": "Your Name",
+    "email": "your.email@example.com"
+  },
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
+  "main": "dist-electron/main.js",
+  "scripts": {
+    "dev:dist": "npm run build:vue && npm run build:electron && electron .",
+    "dev:vue": "vite",
+    "preview": "vite preview",
+    "build": "run-p type-check \"build-only {@}\" --",
+    "build-only": "vite build",
+    "type-check": "vue-tsc --build",
+    "lint": "eslint . --fix --cache",
+    "build:vue": "vite build",
+    "build:electron": "tsc -p tsconfig.electron.json",
+    "dev:electron": "npm run build:electron && cross-env NODE_ENV=development electron .",
+    "build:all": "npm run build:vue && npm run build:electron",
+    "build:electron:prod": "tsc -p tsconfig.electron.json && electron-builder",
+    "build:all:prod": "npm run build:vue && npm run build:electron:prod",
+    "dist:win": "npm run build:vue && npm run build:electron && electron-builder --win",
+    "dist:mac": "npm run build:vue && npm run build:electron && electron-builder --mac",
+    "dist:linux": "npm run build:vue && npm run build:electron && electron-builder --linux"
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "^4.1.18",
+    "pinia": "^3.0.4",
+    "tailwindcss": "^4.1.18",
+    "vue": "^3.5.26",
+    "vue-router": "^4.6.4"
+  },
+  "devDependencies": {
+    "@tsconfig/node24": "^24.0.3",
+    "@types/node": "^24.10.4",
+    "@vitejs/plugin-vue": "^6.0.3",
+    "@vue/eslint-config-typescript": "^14.6.0",
+    "@vue/tsconfig": "^0.8.1",
+    "cross-env": "^10.1.0",
+    "electron": "^40.0.0",
+    "electron-builder": "^23.0.6",
+    "eslint": "^9.39.2",
+    "eslint-plugin-vue": "~10.6.2",
+    "jiti": "^2.6.1",
+    "npm-run-all2": "^8.0.4",
+    "typescript": "~5.9.3",
+    "vite": "^7.3.0",
+    "vite-plugin-vue-devtools": "^8.0.5",
+    "vue-tsc": "^3.2.2"
+  }
+}
